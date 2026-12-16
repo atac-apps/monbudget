@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12 et suivants, qui séparent deux mécanismes que l'ancienne
+  configuration confondait.
+
+  `cloud-backup` dépose les données sur les serveurs de Google. Tout y est
+  exclu : ce serait la contradiction exacte de ce que l'application promet.
+
+  `device-transfer` copie directement d'un téléphone à l'autre, à l'initiative
+  de l'utilisateur, sans jamais passer par un serveur. Rien n'y est exclu :
+  changer de téléphone sans tout ressaisir reste possible, et les données ne
+  quittent pas les appareils de leur propriétaire.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+
+    <device-transfer />
+</data-extraction-rules>

@@ -1,0 +1,32 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Secrets de signature : ne doivent jamais entrer dans le dépôt
+/keystore.properties
+*.jks
+*.keystore
+
+# Cache de l'interpreteur Python des generateurs d'assets
+__pycache__/
+*.pyc
+
+# Le bundle produit ne va pas dans le depot
+*.aab
+
+# Dossier local ou l on range l APK signe avant de le publier
+/livraison/
+*.apk

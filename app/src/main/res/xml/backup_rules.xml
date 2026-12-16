@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sauvegarde automatique, Android 11 et antérieurs.
+
+  Tout est exclu. Sans ces règles, Android téléverse `files/datastore/` vers le
+  Google Drive de l'utilisateur : revenus, loyer, dettes, épargne, objectifs et
+  historique mensuel, en clair, restaurables sur n'importe quel appareil
+  connecté au même compte. L'application promet exactement le contraire, dans sa
+  fiche, dans ses écrans et dans sa politique de confidentialité.
+-->
+<full-backup-content>
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

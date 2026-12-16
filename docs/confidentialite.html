@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonBudget — Politique de confidentialité</title>
+<meta name="description" content="Politique de confidentialité de l'application MonBudget. Aucune donnée financière ne quitte votre appareil.">
+<!--
+  Page volontairement autonome : aucune police distante, aucun script tiers,
+  aucune image externe. Une politique de confidentialité qui appellerait des
+  serveurs tiers pour s'afficher se contredirait elle-même.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: #f6f8f8;
+    --carte: #ffffff;
+    --texte: #16201f;
+    --doux: #556764;
+    --marque: #0d4f4a;
+    --accent: #17756e;
+    --bord: #dde5e4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0b1413;
+      --carte: #111d1c;
+      --texte: #e8efee;
+      --doux: #9db2ae;
+      --marque: #5fd6c1;
+      --accent: #5fd6c1;
+      --bord: #1d2e2c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+  }
+  header {
+    background: linear-gradient(160deg, #17756e, #0d4f4a);
+    color: #fff;
+    padding: 44px 24px 38px;
+  }
+  .contenu { max-width: 760px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.85rem; letter-spacing: -0.01em; }
+  header p { margin: 0; opacity: 0.85; }
+  nav {
+    max-width: 760px;
+    margin: -22px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  a { color: var(--accent); }
+  nav button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--bord);
+    background: var(--carte);
+    color: var(--doux);
+    border-radius: 999px;
+    padding: 8px 16px;
+  }
+  nav button[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06211f;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 24px 72px; }
+  section[hidden] { display: none; }
+  h2 { font-size: 1.2rem; margin: 34px 0 10px; color: var(--marque); }
+  h2:first-of-type { margin-top: 12px; }
+  p, li { color: var(--texte); }
+  .doux { color: var(--doux); font-size: 0.94rem; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  .encart {
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  footer {
+    border-top: 1px solid var(--bord);
+    margin-top: 40px;
+    padding-top: 18px;
+    font-size: 0.9rem;
+    color: var(--doux);
+  }
+  code {
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenu">
+    <h1>MonBudget</h1>
+    <p>Politique de confidentialité · Privacy policy · Política de privacidad · Política de privacidade</p>
+  </div>
+</header>
+
+<nav role="tablist" aria-label="Langue">
+  <button role="tab" data-langue="fr" aria-selected="true">Français</button>
+  <button role="tab" data-langue="en" aria-selected="false">English</button>
+  <button role="tab" data-langue="es" aria-selected="false">Español</button>
+  <button role="tab" data-langue="pt" aria-selected="false">Português</button>
+</nav>
+
+<main>
+
+<!-- ---------------------------------------------------------------- FR -->
+<section id="texte-fr" lang="fr">
+  <p class="doux">En vigueur au 16 décembre 2026 · Application <code>app.monbudget.android</code></p>
+
+  <div class="encart">
+    <strong>En une phrase :</strong> MonBudget ne collecte rien. Vos revenus,
+    vos charges, vos dettes et vos objectifs restent dans la mémoire privée de
+    votre téléphone et ne sont transmis nulle part.
+  </div>
+
+  <h2>Ce que nous ne collectons pas</h2>
+  <p>
+    MonBudget ne demande aucun compte, aucune inscription et aucune adresse
+    électronique. Nous n'exploitons aucun serveur qui recevrait vos données.
+    Nous n'avons donc accès ni à vos informations financières, ni à votre
+    identité, ni à votre localisation.
+  </p>
+
+  <h2>Où vivent vos données</h2>
+  <p>
+    Tout ce que vous saisissez — revenus, ville de référence, logement, charges
+    fixes, dettes, objectifs, dépenses, historique mensuel — est enregistré dans le
+    stockage privé de l'application, sur votre appareil. Aucune autre
+    application ne peut y accéder.
+  </p>
+  <p>
+    Ces données disparaissent de deux façons : en désinstallant l'application,
+    ou en utilisant « Tout réinitialiser » dans les réglages. La suppression est
+    immédiate et définitive ; nous n'en conservons aucune copie, puisque nous
+    n'en avons jamais reçu.
+  </p>
+
+  <h2>Fichiers que vous créez</h2>
+  <p>
+    « Enregistrer une sauvegarde » écrit toutes vos données dans un fichier, à l'endroit que vous choisissez. Ce fichier est lisible et n'est pas protégé par un mot de passe : rangez-le en lieu sûr. Si vous le placez dans un service en ligne, c'est la politique de ce service qui s'applique. L'export PDF fonctionne de la même façon : vous seul décidez à qui l'envoyer.
+  </p>
+  <p>
+    Ces fichiers ne sont pas effacés quand vous désinstallez l'application. La sauvegarde automatique d'Android vers Google est désactivée pour MonBudget. Le transfert direct d'un ancien téléphone vers un nouveau, que vous lancez vous-même, reste possible.
+  </p>
+
+  <h2>Accès réseau</h2>
+  <p>
+    MonBudget fonctionne entièrement hors connexion. L'application ne demande pas la permission d'accéder à Internet : Android l'empêche donc d'envoyer quoi que ce soit.
+  </p>
+
+  <h2>Prix et code source</h2>
+  <p>
+    MonBudget est gratuit, sans achat ni abonnement. C'est un logiciel libre, sous licence GPL-3.0 : chacun peut lire son code et vérifier ce qui est écrit ici.
+  </p>
+  <p>
+    Les versions 1.0.x, distribuées à des testeurs sur Google Play, contenaient la bibliothèque de paiement de Google et sa permission d'accès à Internet. Elles ont été retirées à partir de la version 1.1.0.
+  </p>
+
+  <h2>Ce site</h2>
+  <p>
+    Cette page et les téléchargements sont hébergés par GitHub, qui peut enregistrer l'adresse IP des visiteurs selon sa propre politique de confidentialité. Nous n'ajoutons ni cookie, ni traceur.
+  </p>
+
+  <h2>Publicité et mesure d'audience</h2>
+  <p>
+    Aucune publicité. Aucun traceur publicitaire, aucun identifiant
+    publicitaire, aucun outil de mesure d'audience ou d'analyse de comportement
+    n'est intégré à l'application.
+  </p>
+
+  <h2>Enfants</h2>
+  <p>
+    MonBudget est un outil de gestion budgétaire destiné aux adultes. Il n'est
+    ni conçu ni promu à destination des enfants, et ne collecte aucune donnée,
+    quel que soit l'âge de la personne qui l'utilise.
+  </p>
+
+  <h2>Modifications</h2>
+  <p>
+    Toute évolution de cette politique sera publiée sur cette page, avec une
+    nouvelle date d'entrée en vigueur. Une modification touchant à la
+    confidentialité serait également signalée dans les notes de version.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Pour toute question relative à cette politique :
+    <strong><a href="mailto:ataccompany01@gmail.com">ataccompany01@gmail.com</a></strong>.
+  </p>
+
+  <footer>
+    MonBudget est une aide à la décision budgétaire fondée sur les informations
+    que vous saisissez. Ce n'est ni un conseil en investissement personnalisé,
+    ni un service de paiement.
+  </footer>
+</section>
+
+<!-- ---------------------------------------------------------------- EN -->
+<section id="texte-en" lang="en" hidden>
+  <p class="doux">Effective 16 December 2026 · App <code>app.monbudget.android</code></p>
+
+  <div class="encart">
+    <strong>In one sentence:</strong> MonBudget collects nothing. Your income,
+    bills, debts and goals stay in your phone's private storage and are sent
+    nowhere.
+  </div>
+
+  <h2>What we do not collect</h2>
+  <p>
+    MonBudget asks for no account, no sign-up and no email address. We run no
+    server that could receive your data. We therefore have access to neither
+    your financial information, nor your identity, nor your location.
+  </p>
+
+  <h2>Where your data lives</h2>
+  <p>
+    Everything you enter — income, reference city, housing, fixed bills, debts,
+    goals, expenses, monthly history — is stored in the app's private storage, on your
+    device. No other app can read it.
+  </p>
+  <p>
+    That data disappears in two ways: by uninstalling the app, or by using
+    "Reset everything" in the settings. Deletion is immediate and permanent; we
+    keep no copy, having never received one.
+  </p>
+
+  <h2>Files you create</h2>
+  <p>
+    "Save a backup" writes all your data to a file, in the place you choose. That file is readable and is not password-protected: keep it somewhere safe. If you put it in an online service, that service's policy applies. The PDF export works the same way: you alone decide who receives it.
+  </p>
+  <p>
+    These files are not deleted when you uninstall the app. Android's automatic backup to Google is turned off for MonBudget. Direct transfer from an old phone to a new one, which you start yourself, remains possible.
+  </p>
+
+  <h2>Network access</h2>
+  <p>
+    MonBudget works entirely offline. The app does not request permission to access the internet, so Android prevents it from sending anything.
+  </p>
+
+  <h2>Price and source code</h2>
+  <p>
+    MonBudget is free, with no purchase and no subscription. It is free software under the GPL-3.0 licence: anyone can read its code and check what is written here.
+  </p>
+  <p>
+    Versions 1.0.x, distributed to testers on Google Play, contained Google's billing library and its internet permission. Both were removed as of version 1.1.0.
+  </p>
+
+  <h2>This website</h2>
+  <p>
+    This page and the downloads are hosted by GitHub, which may log visitors' IP addresses under its own privacy policy. We add no cookies and no trackers.
+  </p>
+
+  <h2>Advertising and analytics</h2>
+  <p>
+    No advertising. No ad trackers, no advertising identifier, no analytics or
+    behaviour-measurement tooling is embedded in the app.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    MonBudget is a budgeting tool intended for adults. It is neither designed
+    nor promoted for children, and collects no data regardless of who uses it.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    Any change to this policy will be published on this page with a new
+    effective date. A change affecting privacy would also be flagged in the
+    release notes.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    For any question about this policy:
+    <strong><a href="mailto:ataccompany01@gmail.com">ataccompany01@gmail.com</a></strong>.
+  </p>
+
+  <footer>
+    MonBudget is a budgeting decision aid based on the information you enter.
+    It is neither personalised investment advice nor a payment service.
+  </footer>
+</section>
+
+<!-- ---------------------------------------------------------------- ES -->
+<section id="texte-es" lang="es" hidden>
+  <p class="doux">En vigor desde el 16 de diciembre de 2026 · Aplicación <code>app.monbudget.android</code></p>
+
+  <div class="encart">
+    <strong>En una frase:</strong> MonBudget no recopila nada. Tus ingresos,
+    gastos, deudas y objetivos permanecen en la memoria privada de tu teléfono y
+    no se envían a ninguna parte.
+  </div>
+
+  <h2>Lo que no recopilamos</h2>
+  <p>
+    MonBudget no pide ninguna cuenta, ningún registro ni ninguna dirección de
+    correo. No operamos ningún servidor que pudiera recibir tus datos. No
+    tenemos, por tanto, acceso ni a tu información financiera, ni a tu
+    identidad, ni a tu ubicación.
+  </p>
+
+  <h2>Dónde viven tus datos</h2>
+  <p>
+    Todo lo que introduces — ingresos, ciudad de referencia, vivienda, gastos
+    fijos, deudas, objetivos, gastos diarios, histórico mensual — se guarda en el
+    almacenamiento privado de la aplicación, en tu dispositivo. Ninguna otra
+    aplicación puede leerlo.
+  </p>
+  <p>
+    Esos datos desaparecen de dos formas: desinstalando la aplicación o usando
+    «Restablecer todo» en los ajustes. La eliminación es inmediata y
+    definitiva; no conservamos ninguna copia, porque nunca la hemos recibido.
+  </p>
+
+  <h2>Archivos que creas tú</h2>
+  <p>
+    «Guardar una copia» escribe todos tus datos en un archivo, en el lugar que elijas. Ese archivo es legible y no está protegido con contraseña: guárdalo en un lugar seguro. Si lo pones en un servicio en línea, se aplica la política de ese servicio. La exportación en PDF funciona igual: solo tú decides a quién enviarla.
+  </p>
+  <p>
+    Estos archivos no se borran al desinstalar la aplicación. La copia de seguridad automática de Android en Google está desactivada para MonBudget. La transferencia directa de un teléfono antiguo a uno nuevo, que inicias tú, sigue siendo posible.
+  </p>
+
+  <h2>Acceso a la red</h2>
+  <p>
+    MonBudget funciona totalmente sin conexión. La aplicación no pide permiso para acceder a Internet: Android le impide, por tanto, enviar nada.
+  </p>
+
+  <h2>Precio y código fuente</h2>
+  <p>
+    MonBudget es gratuito, sin compras ni suscripciones. Es software libre con licencia GPL-3.0: cualquiera puede leer su código y comprobar lo que aquí se dice.
+  </p>
+  <p>
+    Las versiones 1.0.x, distribuidas a probadores en Google Play, contenían la biblioteca de pago de Google y su permiso de acceso a Internet. Ambos se retiraron a partir de la versión 1.1.0.
+  </p>
+
+  <h2>Este sitio</h2>
+  <p>
+    Esta página y las descargas están alojadas en GitHub, que puede registrar la dirección IP de los visitantes según su propia política de privacidad. No añadimos cookies ni rastreadores.
+  </p>
+
+  <h2>Publicidad y analítica</h2>
+  <p>
+    Sin publicidad. Ningún rastreador publicitario, ningún identificador de
+    publicidad, ninguna herramienta de analítica o de medición de
+    comportamiento está integrada en la aplicación.
+  </p>
+
+  <h2>Menores</h2>
+  <p>
+    MonBudget es una herramienta de gestión presupuestaria destinada a personas
+    adultas. No está diseñada ni promocionada para menores, y no recopila dato
+    alguno, sea quien sea quien la use.
+  </p>
+
+  <h2>Modificaciones</h2>
+  <p>
+    Cualquier cambio en esta política se publicará en esta página, con una nueva
+    fecha de entrada en vigor. Un cambio que afecte a la privacidad se indicaría
+    además en las notas de la versión.
+  </p>
+
+  <h2>Contacto</h2>
+  <p>
+    Para cualquier consulta sobre esta política:
+    <strong><a href="mailto:ataccompany01@gmail.com">ataccompany01@gmail.com</a></strong>.
+  </p>
+
+  <footer>
+    MonBudget es una ayuda a la decisión presupuestaria basada en la información
+    que introduces. No es asesoramiento de inversión personalizado ni un
+    servicio de pago.
+  </footer>
+</section>
+
+<!-- ---------------------------------------------------------------- PT -->
+<section id="texte-pt" lang="pt" hidden>
+  <p class="doux">Em vigor desde 16 de dezembro de 2026 · Aplicação <code>app.monbudget.android</code></p>
+
+  <div class="encart">
+    <strong>Numa frase:</strong> o MonBudget não recolhe nada. Os teus
+    rendimentos, despesas, dívidas e objetivos ficam na memória privada do teu
+    telemóvel e não são enviados para lado nenhum.
+  </div>
+
+  <h2>O que não recolhemos</h2>
+  <p>
+    O MonBudget não pede conta, registo nem endereço de correio eletrónico. Não
+    operamos qualquer servidor que pudesse receber os teus dados. Não temos,
+    portanto, acesso à tua informação financeira, à tua identidade nem à tua
+    localização.
+  </p>
+
+  <h2>Onde vivem os teus dados</h2>
+  <p>
+    Tudo o que introduzes — rendimentos, cidade de referência, habitação,
+    despesas fixas, dívidas, objetivos, gastos diários, histórico mensal — é guardado no
+    armazenamento privado da aplicação, no teu dispositivo. Nenhuma outra
+    aplicação lhe pode aceder.
+  </p>
+  <p>
+    Esses dados desaparecem de duas formas: desinstalando a aplicação ou usando
+    «Repor tudo» nas definições. A eliminação é imediata e definitiva; não
+    guardamos qualquer cópia, porque nunca a recebemos.
+  </p>
+
+  <h2>Ficheiros que tu crias</h2>
+  <p>
+    «Guardar uma cópia» escreve todos os teus dados num ficheiro, no local que escolheres. Esse ficheiro é legível e não está protegido por palavra-passe: guarda-o em local seguro. Se o puseres num serviço online, aplica-se a política desse serviço. A exportação em PDF funciona da mesma forma: só tu decides a quem a envias.
+  </p>
+  <p>
+    Estes ficheiros não são apagados quando desinstalas a aplicação. A cópia de segurança automática do Android para a Google está desativada no MonBudget. A transferência direta de um telemóvel antigo para um novo, iniciada por ti, continua a ser possível.
+  </p>
+
+  <h2>Acesso à rede</h2>
+  <p>
+    O MonBudget funciona totalmente sem ligação. A aplicação não pede permissão para aceder à Internet: o Android impede-a, portanto, de enviar o que quer que seja.
+  </p>
+
+  <h2>Preço e código-fonte</h2>
+  <p>
+    O MonBudget é gratuito, sem compras nem subscrições. É software livre sob licença GPL-3.0: qualquer pessoa pode ler o código e verificar o que aqui está escrito.
+  </p>
+  <p>
+    As versões 1.0.x, distribuídas a testadores na Google Play, continham a biblioteca de pagamento da Google e a sua permissão de acesso à Internet. Ambas foram retiradas a partir da versão 1.1.0.
+  </p>
+
+  <h2>Este site</h2>
+  <p>
+    Esta página e as transferências estão alojadas no GitHub, que pode registar o endereço IP dos visitantes segundo a sua própria política de privacidade. Não adicionamos cookies nem rastreadores.
+  </p>
+
+  <h2>Publicidade e medição</h2>
+  <p>
+    Sem publicidade. Nenhum rastreador publicitário, nenhum identificador de
+    publicidade, nenhuma ferramenta de medição de audiência ou de comportamento
+    está integrada na aplicação.
+  </p>
+
+  <h2>Menores</h2>
+  <p>
+    O MonBudget é uma ferramenta de gestão orçamental destinada a adultos. Não é
+    concebido nem promovido para crianças e não recolhe qualquer dado, seja quem
+    for que o utilize.
+  </p>
+
+  <h2>Alterações</h2>
+  <p>
+    Qualquer alteração a esta política será publicada nesta página, com uma nova
+    data de entrada em vigor. Uma alteração que afete a privacidade seria também
+    assinalada nas notas de versão.
+  </p>
+
+  <h2>Contacto</h2>
+  <p>
+    Para qualquer questão sobre esta política:
+    <strong><a href="mailto:ataccompany01@gmail.com">ataccompany01@gmail.com</a></strong>.
+  </p>
+
+  <footer>
+    O MonBudget é um apoio à decisão orçamental baseado nas informações que
+    introduzes. Não é aconselhamento de investimento personalizado nem um
+    serviço de pagamento.
+  </footer>
+</section>
+
+<p class="doux"><a href="index.html">MonBudget</a></p>
+
+</main>
+
+<script>
+  // Sélection de langue : suit celle du navigateur au premier affichage, puis
+  // le choix explicite du lecteur. Le fragment d'URL permet de pointer une
+  // langue précise, utile pour les liens de chaque page de téléchargement.
+  var onglets = document.querySelectorAll('nav button');
+  var langues = ['fr', 'en', 'es', 'pt'];
+
+  function afficher(code) {
+    if (langues.indexOf(code) === -1) code = 'fr';
+    langues.forEach(function (l) {
+      document.getElementById("texte-"+l).hidden = (l !== code);
+    });
+    onglets.forEach(function (o) {
+      o.setAttribute('aria-selected', String(o.dataset.langue === code));
+    });
+    document.documentElement.lang = code;
+  }
+
+  onglets.forEach(function (o) {
+    o.addEventListener('click', function () {
+      afficher(o.dataset.langue);
+      history.replaceState(null, '', '#' + o.dataset.langue);
+    });
+  });
+
+  var demande = location.hash.replace('#', '');
+  afficher(demande || (navigator.language || 'fr').slice(0, 2).toLowerCase());
+</script>
+
+</body>
+</html>

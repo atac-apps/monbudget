@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonBudget : ton budget, jour après jour</title>
+<meta name="description" content="MonBudget, application Android de budget gratuite, libre et sans internet. Free, open source, offline budgeting app.">
+<link rel="icon" href="images/icone.png">
+<!-- Page autonome : aucune police distante, aucun script tiers, aucun traceur. -->
+<style>
+:root{color-scheme:light dark;--fond:#f6f8f8;--carte:#fff;--texte:#16201f;--doux:#556764;--accent:#17756e;--sur:#fff;--bord:#dde5e4}
+@media(prefers-color-scheme:dark){:root{--fond:#0b1413;--carte:#111d1c;--texte:#e8efee;--doux:#9db2ae;--accent:#5fd6c1;--sur:#06211f;--bord:#1d2e2c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.tete,main{max-width:860px;margin:0 auto;padding:0 20px}
+.tete{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-top:20px}
+.marque{display:flex;gap:12px;align-items:center;font-weight:700;font-size:1.15rem}
+.marque img{border-radius:10px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{font:inherit;font-size:.95rem;min-height:44px;padding:6px 10px;border:0;border-bottom:2px solid transparent;background:none;color:var(--doux);cursor:pointer}
+nav button[aria-pressed="true"]{color:var(--texte);border-color:var(--accent);font-weight:600}
+section[hidden]{display:none}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.12;letter-spacing:-.02em;margin:48px 0 16px;text-wrap:balance}
+h2{font-size:1.35rem;margin:48px 0 12px}
+.intro{font-size:1.15rem;max-width:38em;margin:0 0 24px}
+.bouton{display:inline-block;background:var(--accent);color:var(--sur);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:12px}
+.doux{color:var(--doux);font-size:.95rem;margin:10px 0 32px}
+.captures{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+figure{margin:0;flex:0 0 220px;scroll-snap-align:start}
+figure img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--bord)}
+figcaption{font-size:.92rem;color:var(--doux);margin-top:8px}
+dl{margin:0}dt{font-weight:650;margin-top:16px}dd{margin:2px 0 0;max-width:42em}
+p,li{max-width:42em}li{margin:8px 0}ol{padding-left:22px}
+a{color:var(--accent)}a.bouton{color:var(--sur)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+code{overflow-wrap:anywhere;font-size:.88em}
+footer{border-top:1px solid var(--bord);margin-top:48px;padding:16px 0 48px;color:var(--doux);font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="tete">
+<div class="marque"><img src="images/icone.png" width="44" height="44" alt="">MonBudget</div>
+<nav aria-label="Langue / Language">
+<button type="button" data-langue="fr" aria-pressed="true" lang="fr">Français</button>
+<button type="button" data-langue="en" aria-pressed="false" lang="en">English</button>
+<button type="button" data-langue="es" aria-pressed="false" lang="es">Español</button>
+<button type="button" data-langue="pt" aria-pressed="false" lang="pt">Português</button>
+</nav>
+</header>
+<main>
+<section id="texte-fr" lang="fr">
+<h1>Sais enfin combien tu peux dépenser.</h1>
+<p class="intro">MonBudget part de ton revenu, de ta ville et de tes charges, et te dit chaque jour ce qu'il te reste. Gratuit, sans compte et sans internet.</p>
+<a class="bouton" href="https://github.com/atac-apps/monbudget/releases/download/v1.1.0/MonBudget-1.1.0.apk">Télécharger pour Android</a>
+<p class="doux">Version 1.1.0 · 1,8 Mo · Android 8.1 ou plus récent</p>
+<div class="captures" tabindex="0" role="group" aria-label="MonBudget">
+<figure><img src="images/fr-1.webp" width="540" height="1076" alt="Ce qu&#x27;il te reste aujourd&#x27;hui" loading="lazy"><figcaption>Ce qu'il te reste aujourd'hui</figcaption></figure>
+<figure><img src="images/fr-2.webp" width="540" height="1076" alt="Ta santé financière" loading="lazy"><figcaption>Ta santé financière</figcaption></figure>
+<figure><img src="images/fr-3.webp" width="540" height="1076" alt="Tes dépenses du mois" loading="lazy"><figcaption>Tes dépenses du mois</figcaption></figure>
+<figure><img src="images/fr-4.webp" width="540" height="1076" alt="Ta trajectoire sur cinq ans" loading="lazy"><figcaption>Ta trajectoire sur cinq ans</figcaption></figure>
+<figure><img src="images/fr-5.webp" width="540" height="1076" alt="Ton plan d&#x27;action" loading="lazy"><figcaption>Ton plan d'action</figcaption></figure>
+</div>
+<h2>Ce que fait l'application</h2>
+<dl>
+<dt>Le reste du jour</dt><dd>Note une dépense en quelques secondes. Le montant du jour et la prévision de fin de mois se recalculent aussitôt.</dd>
+<dt>Cinq enveloppes expliquées</dt><dd>Intouchable, imprévus, à placer, à investir, libre : chaque montant est justifié par un calcul.</dd>
+<dt>Ta ville, ta monnaie</dt><dd>541 villes dans 198 pays et territoires. Pour 51 villes, les repères sont détaillés ; pour les autres, ce sont des estimations, signalées à l'écran.</dd>
+<dt>Un plan d'action</dt><dd>Des conseils classés par priorité et par gain mensuel, une projection sur cinq ans et un simulateur « et si… ».</dd>
+<dt>Tes données restent chez toi</dt><dd>L'application n'a pas la permission d'accéder à internet. Tu peux tout sauvegarder dans un fichier que toi seul gardes.</dd>
+</dl>
+<h2>Installer MonBudget</h2>
+<ol>
+<li>Depuis ton téléphone, touche <strong>Télécharger pour Android</strong>, puis ouvre le fichier reçu.</li>
+<li>Android te demande d'autoriser ton navigateur à installer des applications : accepte, puis reviens en arrière.</li>
+<li>Touche <strong>Installer</strong>. Google Play Protect peut proposer d'analyser l'application : tu peux accepter.</li>
+<li>Une fois l'installation terminée, retire l'autorisation donnée au navigateur, dans les paramètres d'Android.</li>
+</ol>
+<h2>Mises à jour</h2>
+<p>L'application n'a pas internet, elle ne peut donc pas te prévenir d'une nouvelle version. Reviens sur cette page de temps en temps : la nouvelle version s'installe par-dessus l'ancienne, sans perdre tes données.</p>
+<p>Tu as reçu une version de test par Google Play ? Sa signature est différente : il faut la désinstaller avant, ce qui efface ses données. La version 1.0.1 ne sait pas encore les sauvegarder, note donc tes chiffres avant de la retirer.</p>
+<h2>Vérifier le fichier</h2>
+<p>Pour t'assurer que le fichier est bien l'original, compare ces empreintes SHA-256 :</p>
+<p>Fichier<br><code>c8d4636ce6e1e83275cf6518eafe59b2571967ff59e15f2a56d8a18b54fdade4</code></p>
+<p>Certificat de signature<br><code>618bc4888961d0814998660b702ecccff8f69dd33aa156b4e320f9257b8dd88e</code></p>
+<h2>Libre et gratuit</h2>
+<p>Le code source est public, sous licence GPL-3.0 : tu peux le lire, le modifier et le partager.</p>
+<footer>
+<p><a href="https://github.com/atac-apps/monbudget">Code source</a> · <a href="confidentialite.html#fr">Confidentialité</a> · <a href="mailto:ataccompany01@gmail.com">Contact</a></p>
+<p>MonBudget est une aide à la décision fondée sur ce que tu saisis. Ce n'est pas un conseil en investissement personnalisé.</p>
+<p>© 2026 ATAC · GPL-3.0</p>
+</footer>
+</section>
+<section id="texte-en" lang="en" hidden>
+<h1>Finally know how much you can spend.</h1>
+<p class="intro">MonBudget starts from your income, your city and your bills, and tells you what is left each day. Free, with no account and no internet.</p>
+<a class="bouton" href="https://github.com/atac-apps/monbudget/releases/download/v1.1.0/MonBudget-1.1.0.apk">Download for Android</a>
+<p class="doux">Version 1.1.0 · 1.8 MB · Android 8.1 or later</p>
+<div class="captures" tabindex="0" role="group" aria-label="MonBudget">
+<figure><img src="images/en-1.webp" width="540" height="1076" alt="What is left for today" loading="lazy"><figcaption>What is left for today</figcaption></figure>
+<figure><img src="images/en-2.webp" width="540" height="1076" alt="Your financial health" loading="lazy"><figcaption>Your financial health</figcaption></figure>
+<figure><img src="images/en-3.webp" width="540" height="1076" alt="Your spending this month" loading="lazy"><figcaption>Your spending this month</figcaption></figure>
+<figure><img src="images/en-4.webp" width="540" height="1076" alt="Your path over five years" loading="lazy"><figcaption>Your path over five years</figcaption></figure>
+<figure><img src="images/en-5.webp" width="540" height="1076" alt="Your action plan" loading="lazy"><figcaption>Your action plan</figcaption></figure>
+</div>
+<h2>What the app does</h2>
+<dl>
+<dt>What is left today</dt><dd>Log an expense in seconds. Today's amount and the month-end forecast update right away.</dd>
+<dt>Five envelopes, explained</dt><dd>Untouchable, unexpected, to set aside, to invest, free to spend: every amount comes with its calculation.</dd>
+<dt>Your city, your currency</dt><dd>541 cities in 198 countries and territories. For 51 cities the reference figures are detailed; for the others they are estimates, marked as such on screen.</dd>
+<dt>An action plan</dt><dd>Advice ranked by priority and monthly gain, a five-year projection and a “what if…” simulator.</dd>
+<dt>Your data stays with you</dt><dd>The app has no permission to access the internet. You can save everything to a file that only you keep.</dd>
+</dl>
+<h2>Install MonBudget</h2>
+<ol>
+<li>On your phone, tap <strong>Download for Android</strong>, then open the downloaded file.</li>
+<li>Android asks you to allow your browser to install apps: accept, then go back.</li>
+<li>Tap <strong>Install</strong>. Google Play Protect may offer to scan the app: you can accept.</li>
+<li>Once the app is installed, remove the permission you gave the browser, in Android settings.</li>
+</ol>
+<h2>Updates</h2>
+<p>The app has no internet access, so it cannot tell you about a new version. Check this page from time to time: a new version installs over the old one and keeps your data.</p>
+<p>Did you get a test version through Google Play? Its signature is different: you must uninstall it first, which erases its data. Version 1.0.1 cannot save that data yet, so write down your figures before removing it.</p>
+<h2>Check the file</h2>
+<p>To make sure the file is the original, compare these SHA-256 fingerprints:</p>
+<p>File<br><code>c8d4636ce6e1e83275cf6518eafe59b2571967ff59e15f2a56d8a18b54fdade4</code></p>
+<p>Signing certificate<br><code>618bc4888961d0814998660b702ecccff8f69dd33aa156b4e320f9257b8dd88e</code></p>
+<h2>Free and open source</h2>
+<p>The source code is public under the GPL-3.0 licence: you can read it, change it and share it.</p>
+<footer>
+<p><a href="https://github.com/atac-apps/monbudget">Source code</a> · <a href="confidentialite.html#en">Privacy</a> · <a href="mailto:ataccompany01@gmail.com">Contact</a></p>
+<p>MonBudget is a decision aid based on what you enter. It is not personalised investment advice.</p>
+<p>© 2026 ATAC · GPL-3.0</p>
+</footer>
+</section>
+<section id="texte-es" lang="es" hidden>
+<h1>Por fin sabes cuánto puedes gastar.</h1>
+<p class="intro">MonBudget parte de tus ingresos, tu ciudad y tus gastos fijos, y te dice cada día lo que te queda. Gratis, sin cuenta y sin internet.</p>
+<a class="bouton" href="https://github.com/atac-apps/monbudget/releases/download/v1.1.0/MonBudget-1.1.0.apk">Descargar para Android</a>
+<p class="doux">Versión 1.1.0 · 1,8 MB · Android 8.1 o posterior</p>
+<div class="captures" tabindex="0" role="group" aria-label="MonBudget">
+<figure><img src="images/es-1.webp" width="540" height="1076" alt="Lo que te queda hoy" loading="lazy"><figcaption>Lo que te queda hoy</figcaption></figure>
+<figure><img src="images/es-2.webp" width="540" height="1076" alt="Tu salud financiera" loading="lazy"><figcaption>Tu salud financiera</figcaption></figure>
+<figure><img src="images/es-3.webp" width="540" height="1076" alt="Tus gastos del mes" loading="lazy"><figcaption>Tus gastos del mes</figcaption></figure>
+<figure><img src="images/es-4.webp" width="540" height="1076" alt="Tu trayectoria a cinco años" loading="lazy"><figcaption>Tu trayectoria a cinco años</figcaption></figure>
+<figure><img src="images/es-5.webp" width="540" height="1076" alt="Tu plan de acción" loading="lazy"><figcaption>Tu plan de acción</figcaption></figure>
+</div>
+<h2>Qué hace la aplicación</h2>
+<dl>
+<dt>Lo que te queda hoy</dt><dd>Anota un gasto en unos segundos. El importe del día y la previsión de fin de mes se recalculan al momento.</dd>
+<dt>Cinco sobres explicados</dt><dd>Intocable, imprevistos, para ahorrar, para invertir, libre: cada importe se justifica con un cálculo.</dd>
+<dt>Tu ciudad, tu moneda</dt><dd>541 ciudades en 198 países y territorios. En 51 ciudades las referencias son detalladas; en las demás son estimaciones, indicadas en pantalla.</dd>
+<dt>Un plan de acción</dt><dd>Consejos ordenados por prioridad y ganancia mensual, una proyección a cinco años y un simulador «y si…».</dd>
+<dt>Tus datos se quedan contigo</dt><dd>La aplicación no tiene permiso para acceder a internet. Puedes guardarlo todo en un archivo que solo conservas tú.</dd>
+</dl>
+<h2>Instalar MonBudget</h2>
+<ol>
+<li>Desde tu teléfono, toca <strong>Descargar para Android</strong> y abre el archivo descargado.</li>
+<li>Android te pide que autorices a tu navegador a instalar aplicaciones: acepta y vuelve atrás.</li>
+<li>Toca <strong>Instalar</strong>. Google Play Protect puede proponerte analizar la aplicación: puedes aceptar.</li>
+<li>Cuando termine la instalación, retira la autorización que diste al navegador, en los ajustes de Android.</li>
+</ol>
+<h2>Actualizaciones</h2>
+<p>La aplicación no tiene internet, así que no puede avisarte de una nueva versión. Vuelve a esta página de vez en cuando: la nueva versión se instala sobre la anterior sin perder tus datos.</p>
+<p>¿Recibiste una versión de prueba por Google Play? Su firma es distinta: hay que desinstalarla antes, lo que borra sus datos. La versión 1.0.1 todavía no puede guardarlos, así que anota tus cifras antes de quitarla.</p>
+<h2>Comprobar el archivo</h2>
+<p>Para asegurarte de que el archivo es el original, compara estas huellas SHA-256:</p>
+<p>Archivo<br><code>c8d4636ce6e1e83275cf6518eafe59b2571967ff59e15f2a56d8a18b54fdade4</code></p>
+<p>Certificado de firma<br><code>618bc4888961d0814998660b702ecccff8f69dd33aa156b4e320f9257b8dd88e</code></p>
+<h2>Libre y gratuito</h2>
+<p>El código fuente es público, con licencia GPL-3.0: puedes leerlo, modificarlo y compartirlo.</p>
+<footer>
+<p><a href="https://github.com/atac-apps/monbudget">Código fuente</a> · <a href="confidentialite.html#es">Privacidad</a> · <a href="mailto:ataccompany01@gmail.com">Contacto</a></p>
+<p>MonBudget es una ayuda a la decisión basada en lo que introduces. No es asesoramiento de inversión personalizado.</p>
+<p>© 2026 ATAC · GPL-3.0</p>
+</footer>
+</section>
+<section id="texte-pt" lang="pt" hidden>
+<h1>Finalmente sabes quanto podes gastar.</h1>
+<p class="intro">O MonBudget parte do teu rendimento, da tua cidade e das tuas despesas fixas, e diz-te todos os dias quanto te resta. Grátis, sem conta e sem internet.</p>
+<a class="bouton" href="https://github.com/atac-apps/monbudget/releases/download/v1.1.0/MonBudget-1.1.0.apk">Transferir para Android</a>
+<p class="doux">Versão 1.1.0 · 1,8 MB · Android 8.1 ou mais recente</p>
+<div class="captures" tabindex="0" role="group" aria-label="MonBudget">
+<figure><img src="images/pt-1.webp" width="540" height="1076" alt="O que te resta hoje" loading="lazy"><figcaption>O que te resta hoje</figcaption></figure>
+<figure><img src="images/pt-2.webp" width="540" height="1076" alt="A tua saúde financeira" loading="lazy"><figcaption>A tua saúde financeira</figcaption></figure>
+<figure><img src="images/pt-3.webp" width="540" height="1076" alt="Os teus gastos do mês" loading="lazy"><figcaption>Os teus gastos do mês</figcaption></figure>
+<figure><img src="images/pt-4.webp" width="540" height="1076" alt="A tua trajetória a cinco anos" loading="lazy"><figcaption>A tua trajetória a cinco anos</figcaption></figure>
+<figure><img src="images/pt-5.webp" width="540" height="1076" alt="O teu plano de ação" loading="lazy"><figcaption>O teu plano de ação</figcaption></figure>
+</div>
+<h2>O que faz a aplicação</h2>
+<dl>
+<dt>O que te resta hoje</dt><dd>Regista uma despesa em segundos. O montante do dia e a previsão de fim do mês são logo recalculados.</dd>
+<dt>Cinco envelopes explicados</dt><dd>Intocável, imprevistos, a poupar, a investir, livre: cada montante é justificado por um cálculo.</dd>
+<dt>A tua cidade, a tua moeda</dt><dd>541 cidades em 198 países e territórios. Em 51 cidades as referências são detalhadas; nas restantes são estimativas, assinaladas no ecrã.</dd>
+<dt>Um plano de ação</dt><dd>Conselhos ordenados por prioridade e ganho mensal, uma projeção a cinco anos e um simulador «e se…».</dd>
+<dt>Os teus dados ficam contigo</dt><dd>A aplicação não tem permissão para aceder à internet. Podes guardar tudo num ficheiro que só tu conservas.</dd>
+</dl>
+<h2>Instalar o MonBudget</h2>
+<ol>
+<li>No teu telemóvel, toca em <strong>Transferir para Android</strong> e abre o ficheiro recebido.</li>
+<li>O Android pede-te que autorizes o navegador a instalar aplicações: aceita e volta atrás.</li>
+<li>Toca em <strong>Instalar</strong>. O Google Play Protect pode propor analisar a aplicação: podes aceitar.</li>
+<li>Depois da instalação, retira a autorização dada ao navegador, nas definições do Android.</li>
+</ol>
+<h2>Atualizações</h2>
+<p>A aplicação não tem internet, por isso não te pode avisar de uma nova versão. Volta a esta página de vez em quando: a nova versão instala-se por cima da antiga sem perderes os teus dados.</p>
+<p>Recebeste uma versão de teste pela Google Play? A assinatura é diferente: é preciso desinstalá-la primeiro, o que apaga os seus dados. A versão 1.0.1 ainda não os consegue guardar, por isso anota os teus números antes de a remover.</p>
+<h2>Verificar o ficheiro</h2>
+<p>Para teres a certeza de que o ficheiro é o original, compara estas impressões SHA-256:</p>
+<p>Ficheiro<br><code>c8d4636ce6e1e83275cf6518eafe59b2571967ff59e15f2a56d8a18b54fdade4</code></p>
+<p>Certificado de assinatura<br><code>618bc4888961d0814998660b702ecccff8f69dd33aa156b4e320f9257b8dd88e</code></p>
+<h2>Livre e gratuito</h2>
+<p>O código-fonte é público, sob licença GPL-3.0: podes lê-lo, modificá-lo e partilhá-lo.</p>
+<footer>
+<p><a href="https://github.com/atac-apps/monbudget">Código-fonte</a> · <a href="confidentialite.html#pt">Privacidade</a> · <a href="mailto:ataccompany01@gmail.com">Contacto</a></p>
+<p>O MonBudget é um apoio à decisão baseado no que introduzes. Não é aconselhamento de investimento personalizado.</p>
+<p>© 2026 ATAC · GPL-3.0</p>
+</footer>
+</section>
+</main>
+<script>
+var langues=["fr","en","es","pt"],titres={fr:"MonBudget : ton budget, jour après jour",en:"MonBudget: your budget, day by day",es:"MonBudget: tu presupuesto, día a día",pt:"MonBudget: o teu orçamento, dia a dia"};
+var boutons=document.querySelectorAll("nav button");
+function afficher(c){
+  if(langues.indexOf(c)<0)c="en";
+  langues.forEach(function(l){document.getElementById("texte-"+l).hidden=l!==c;});
+  boutons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.langue===c));});
+  document.documentElement.lang=c;document.title=titres[c];
+}
+boutons.forEach(function(b){b.addEventListener("click",function(){afficher(b.dataset.langue);history.replaceState(null,"","#"+b.dataset.langue);});});
+window.addEventListener("hashchange",function(){afficher(location.hash.slice(1));});
+afficher(location.hash.slice(1)||(navigator.language||"fr").slice(0,2).toLowerCase());
+</script>
+</body>
+</html>
