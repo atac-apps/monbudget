@@ -1,6 +1,6 @@
 # MonBudget
 
-**[Télécharger / Download / Descargar / Transferir](https://atac-apps.github.io/monbudget/)** · [Confidentialité / Privacy](https://atac-apps.github.io/monbudget/confidentialite.html)
+**[Télécharger / Download / Descargar / Transferir](https://monbudget.atac-academy.site/)** · [Confidentialité / Privacy](https://monbudget.atac-academy.site/confidentialite.html)
 
 > *English: MonBudget is a free, open source, offline budgeting app for Android. From your
 > income, city and bills, it works out what you can actually spend each day. The interface is
