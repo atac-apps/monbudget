@@ -28,6 +28,7 @@ h2{font-size:1.35rem;margin:48px 0 12px}
 .captures{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
 figure{margin:0;flex:0 0 220px;scroll-snap-align:start}
 figure img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--bord)}
+video{display:block;width:100%;max-width:340px;height:auto;border-radius:16px;border:1px solid var(--bord);background:#0a101c}
 figcaption{font-size:.92rem;color:var(--doux);margin-top:8px}
 dl{margin:0}dt{font-weight:650;margin-top:16px}dd{margin:2px 0 0;max-width:42em}
 p,li{max-width:42em}li{margin:8px 0}ol{padding-left:22px}
@@ -60,6 +61,9 @@ footer{border-top:1px solid var(--bord);margin-top:48px;padding:16px 0 48px;colo
 <figure><img src="images/fr-4.webp" width="540" height="1076" alt="Ta trajectoire sur cinq ans" loading="lazy"><figcaption>Ta trajectoire sur cinq ans</figcaption></figure>
 <figure><img src="images/fr-5.webp" width="540" height="1076" alt="Ton plan d&#x27;action" loading="lazy"><figcaption>Ton plan d'action</figcaption></figure>
 </div>
+<h2>Voir la démo</h2>
+<p>Du téléchargement au tour complet de l'application, en 2 min 33. Vidéo sans son, 7 Mo, avec un profil inventé.</p>
+<video controls playsinline preload="none" width="1080" height="1920" poster="video/affiche.webp" aria-label="Voir la démo : MonBudget"><source src="video/monbudget-demo.mp4" type="video/mp4"></video>
 <h2>Ce que fait l'application</h2>
 <dl>
 <dt>Le reste du jour</dt><dd>Note une dépense en quelques secondes. Le montant du jour et la prévision de fin de mois se recalculent aussitôt.</dd>
@@ -102,6 +106,9 @@ footer{border-top:1px solid var(--bord);margin-top:48px;padding:16px 0 48px;colo
 <figure><img src="images/en-4.webp" width="540" height="1076" alt="Your path over five years" loading="lazy"><figcaption>Your path over five years</figcaption></figure>
 <figure><img src="images/en-5.webp" width="540" height="1076" alt="Your action plan" loading="lazy"><figcaption>Your action plan</figcaption></figure>
 </div>
+<h2>Watch the demo</h2>
+<p>From download to a full tour of the app, in 2 min 33 s. Silent video in French, 7 MB, with a made-up profile.</p>
+<video controls playsinline preload="none" width="1080" height="1920" poster="video/affiche.webp" aria-label="Watch the demo : MonBudget"><source src="video/monbudget-demo.mp4" type="video/mp4"></video>
 <h2>What the app does</h2>
 <dl>
 <dt>What is left today</dt><dd>Log an expense in seconds. Today's amount and the month-end forecast update right away.</dd>
@@ -144,6 +151,9 @@ footer{border-top:1px solid var(--bord);margin-top:48px;padding:16px 0 48px;colo
 <figure><img src="images/es-4.webp" width="540" height="1076" alt="Tu trayectoria a cinco años" loading="lazy"><figcaption>Tu trayectoria a cinco años</figcaption></figure>
 <figure><img src="images/es-5.webp" width="540" height="1076" alt="Tu plan de acción" loading="lazy"><figcaption>Tu plan de acción</figcaption></figure>
 </div>
+<h2>Ver la demo</h2>
+<p>De la descarga al recorrido completo de la aplicación, en 2 min 33 s. Vídeo en francés y sin sonido, 7 MB, con un perfil inventado.</p>
+<video controls playsinline preload="none" width="1080" height="1920" poster="video/affiche.webp" aria-label="Ver la demo : MonBudget"><source src="video/monbudget-demo.mp4" type="video/mp4"></video>
 <h2>Qué hace la aplicación</h2>
 <dl>
 <dt>Lo que te queda hoy</dt><dd>Anota un gasto en unos segundos. El importe del día y la previsión de fin de mes se recalculan al momento.</dd>
@@ -186,6 +196,9 @@ footer{border-top:1px solid var(--bord);margin-top:48px;padding:16px 0 48px;colo
 <figure><img src="images/pt-4.webp" width="540" height="1076" alt="A tua trajetória a cinco anos" loading="lazy"><figcaption>A tua trajetória a cinco anos</figcaption></figure>
 <figure><img src="images/pt-5.webp" width="540" height="1076" alt="O teu plano de ação" loading="lazy"><figcaption>O teu plano de ação</figcaption></figure>
 </div>
+<h2>Ver a demonstração</h2>
+<p>Da transferência à visita completa da aplicação, em 2 min 33 s. Vídeo em francês e sem som, 7 MB, com um perfil inventado.</p>
+<video controls playsinline preload="none" width="1080" height="1920" poster="video/affiche.webp" aria-label="Ver a demonstração : MonBudget"><source src="video/monbudget-demo.mp4" type="video/mp4"></video>
 <h2>O que faz a aplicação</h2>
 <dl>
 <dt>O que te resta hoje</dt><dd>Regista uma despesa em segundos. O montante do dia e a previsão de fim do mês são logo recalculados.</dd>
@@ -224,6 +237,7 @@ function afficher(c){
   if(langues.indexOf(c)<0)c="en";
   langues.forEach(function(l){document.getElementById("texte-"+l).hidden=l!==c;});
   boutons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.langue===c));});
+  document.querySelectorAll("video").forEach(function(v){v.pause();});
   document.documentElement.lang=c;document.title=titres[c];
 }
 boutons.forEach(function(b){b.addEventListener("click",function(){afficher(b.dataset.langue);history.replaceState(null,"","#"+b.dataset.langue);});});
