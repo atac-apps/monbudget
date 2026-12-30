@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonBudget: app de orçamento grátis e offline para Android</title>
+<meta name="description" content="Descobre todos os dias quanto podes gastar no Android. O MonBudget é uma app de orçamento pessoal grátis, open source, sem conta, sem banco e sem internet.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#17756e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://monbudget.atac-academy.site/pt/">
+<link rel="alternate" hreflang="fr" href="https://monbudget.atac-academy.site/">
+<link rel="alternate" hreflang="en" href="https://monbudget.atac-academy.site/en/">
+<link rel="alternate" hreflang="es" href="https://monbudget.atac-academy.site/es/">
+<link rel="alternate" hreflang="pt" href="https://monbudget.atac-academy.site/pt/">
+<link rel="alternate" hreflang="x-default" href="https://monbudget.atac-academy.site/en/">
+<link rel="icon" type="image/png" href="../images/icone.png">
+<link rel="apple-touch-icon" href="../images/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonBudget">
+<meta property="og:title" content="MonBudget: finalmente sabes quanto podes gastar por dia">
+<meta property="og:description" content="App de orçamento para Android gratuita, livre (GPL-3.0) e 100 % offline. 5 envelopes explicados, 541 cidades e projeção a 5 anos.">
+<meta property="og:url" content="https://monbudget.atac-academy.site/pt/">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://monbudget.atac-academy.site/images/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pré-visualização do MonBudget no Android: orçamento do dia, envelopes e projeção a cinco anos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MonBudget: app de orçamento pessoal grátis e offline para Android">
+<meta name="twitter:description" content="Calcula quanto te resta gastar hoje com base no teu rendimento, cidade e despesas fixas. Sem conta, sem banco e sem internet.">
+<meta name="twitter:image" content="https://monbudget.atac-academy.site/images/og-pt.png">
+<meta name="twitter:image:alt" content="Pré-visualização do MonBudget no Android">
+<!-- Página autónoma: sem fontes remotas, sem scripts de terceiros, sem rastreadores. -->
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://monbudget.atac-academy.site/pt/#website",
+      "url": "https://monbudget.atac-academy.site/pt/",
+      "name": "MonBudget",
+      "inLanguage": "pt"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://monbudget.atac-academy.site/pt/#app",
+      "name": "MonBudget",
+      "alternateName": "MonBudget Android",
+      "description": "Aplicação de orçamento pessoal para Android gratuita, de código aberto e 100 % offline. Calcula todos os dias quanto podes gastar a partir do teu rendimento, cidade, inflação local e despesas fixas.",
+      "url": "https://monbudget.atac-academy.site/pt/",
+      "downloadUrl": "https://github.com/atac-apps/monbudget/releases/download/v1.1.0/MonBudget-1.1.0.apk",
+      "installUrl": "https://monbudget.atac-academy.site/pt/#instalar",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Budgeting",
+      "operatingSystem": "Android 8.1 ou mais recente",
+      "softwareVersion": "1.1.0",
+      "fileSize": "1.8MB",
+      "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "inLanguage": ["pt", "fr", "en", "es"],
+      "image": "https://monbudget.atac-academy.site/images/og-pt.png",
+      "screenshot": [
+        "https://monbudget.atac-academy.site/images/pt-1.webp",
+        "https://monbudget.atac-academy.site/images/pt-2.webp",
+        "https://monbudget.atac-academy.site/images/pt-3.webp",
+        "https://monbudget.atac-academy.site/images/pt-4.webp",
+        "https://monbudget.atac-academy.site/images/pt-5.webp"
+      ],
+      "featureList": [
+        "Cálculo diário do montante disponível e previsão de fim do mês",
+        "Cascata orçamental em 5 envelopes explicados",
+        "Referência económica de 541 cidades em 198 países e territórios",
+        "Pontuação de saúde financeira em 6 pilares e 8 indicadores",
+        "Projeção patrimonial a 5 anos com inflação composta e simulador e se",
+        "Plano de ação quantificado e exportável em PDF",
+        "Funcionamento 100 % offline, sem conta e cópia local em JSON"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "ATAC",
+        "url": "https://github.com/atac-apps/monbudget",
+        "email": "mailto:ataccompany01@gmail.com"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Demonstração completa do MonBudget no Android",
+      "description": "Da transferência à visita completa do MonBudget em 2 min 33 s: orçamento do dia, envelopes, análise financeira, projeção a 5 anos e plano de ação.",
+      "thumbnailUrl": "https://monbudget.atac-academy.site/video/affiche.webp",
+      "contentUrl": "https://monbudget.atac-academy.site/video/monbudget-demo.mp4",
+      "uploadDate": "2026-12-30",
+      "duration": "PT2M33S",
+      "inLanguage": "fr"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Instalar o MonBudget (APK) no Android",
+      "description": "Passos para transferir e instalar com segurança o ficheiro APK oficial do MonBudget no Android.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Transferir o APK oficial",
+          "text": "No teu telemóvel Android, toca em Transferir para Android e abre o ficheiro MonBudget-1.1.0.apk recebido."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Autorizar o navegador temporariamente",
+          "text": "O Android pede-te que autorizes o navegador a instalar aplicações: aceita e volta atrás."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Confirmar a instalação",
+          "text": "Toca em Instalar. O Google Play Protect pode propor analisar a aplicação: podes aceitar."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Retirar a permissão",
+          "text": "Depois da instalação, retira a autorização dada ao navegador nas definições do Android."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Preciso de ligar a minha conta bancária ao MonBudget?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O MonBudget não pede acesso bancário, conta nem endereço de e-mail. A aplicação nem sequer solicita permissão para aceder à internet: os teus dados ficam exclusivamente na memória privada do teu telemóvel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como calcula o MonBudget quanto posso gastar hoje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O motor aplica uma cascata de cinco envelopes por prioridade: primeiro Intocável (habitação, despesas fixas, vida corrente, dívidas), depois Imprevistos e fundo de emergência, seguido de A poupar, depois A investir e por fim o saldo Livre dividido pelos dias do mês."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "É seguro instalar o ficheiro APK a partir desta página?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O APK é publicado a partir do repositório público no GitHub sob licença GPL-3.0, acompanhado das impressões SHA-256 do ficheiro e do certificado de assinatura para verificares a autenticidade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A aplicação funciona na minha cidade e moeda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O MonBudget integra 541 cidades em 198 países e territórios na respetiva moeda local. Em 51 cidades as referências são detalhadas; nas restantes são estimativas derivadas do Banco Mundial, assinaladas no ecrã."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como faço uma cópia de segurança se mudar de telemóvel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Podes exportar e importar todos os teus dados num ficheiro JSON através do seletor de ficheiros do Android, sem depender de nuvem. Também podes exportar o teu plano de ação em PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O MonBudget é realmente gratuito e sem anúncios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Todas as funcionalidades estão abertas gratuitamente desde o primeiro dia, sem subscrições, sem compras integradas, sem publicidade e sem rastreadores."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="tete">
+  <a class="marque" href="./" aria-label="Início MonBudget">
+    <img src="../images/icone.png" width="44" height="44" alt="Logótipo MonBudget">
+    <span>MonBudget</span>
+  </a>
+  <nav class="langues" aria-label="Seleção de idioma">
+    <a href="../" hreflang="fr" lang="fr">Français</a>
+    <a href="../en/" hreflang="en" lang="en">English</a>
+    <a href="../es/" hreflang="es" lang="es">Español</a>
+    <a href="./" hreflang="pt" lang="pt" aria-current="page">Português</a>
+  </nav>
+</header>
+
+<main class="conteneur">
+  <section class="hero">
+    <p class="badge">Grátis · Código aberto (GPL-3.0) · 100 % offline</p>
+    <h1>Finalmente sabes quanto podes gastar por dia.</h1>
+    <p class="intro">O MonBudget é uma aplicação de orçamento pessoal para Android sem ligação bancária e sem internet. A partir do teu rendimento, da tua cidade e das tuas despesas fixas, calcula e justifica quanto te resta hoje, a tua poupança e a tua trajetória a cinco anos.</p>
+    <div class="actions">
+      <a class="bouton" href="https://github.com/atac-apps/monbudget/releases/download/v1.1.0/MonBudget-1.1.0.apk">Transferir para Android</a>
+      <a class="bouton-secondaire" href="#demo">Ver a demonstração (2 min 33 s)</a>
+      <a class="bouton-secondaire" href="https://github.com/atac-apps/monbudget">Código-fonte</a>
+    </div>
+    <p class="meta-apk">Versão 1.1.0 · 1,8 MB · Android 8.1 ou mais recente · Sem conta e sem permissão de internet.<br>A transferência não termina? Cancela-a e abre esta página no Chrome ou no Firefox.</p>
+  </section>
+
+  <ul class="chiffres" aria-label="Números-chave do MonBudget">
+    <li><strong>0 bytes enviados</strong><span>Sem permissão de internet: os teus dados ficam no telemóvel</span></li>
+    <li><strong>541 cidades</strong><span>198 países e territórios com moeda e inflação local</span></li>
+    <li><strong>5 envelopes</strong><span>Cada montante atribuído é justificado por um cálculo claro</span></li>
+    <li><strong>1,8 MB · GPL-3.0</strong><span>Leve, livre, sem anúncios e sem subscrições</span></li>
+  </ul>
+
+  <section aria-labelledby="titulo-capturas">
+    <h2 id="titulo-capturas">A aplicação num relance</h2>
+    <div class="captures" tabindex="0" role="group" aria-label="Capturas de ecrã do MonBudget no Android">
+      <figure><img src="../images/pt-1.webp" width="540" height="1076" alt="Painel principal do MonBudget com valor diário disponível, anel de envelopes e previsão de fim de mês" fetchpriority="high" decoding="async"><figcaption>O que te resta hoje</figcaption></figure>
+      <figure><img src="../images/pt-2.webp" width="540" height="1076" alt="Análise de saúde financeira do MonBudget com pontuação até 100 e radar de seis pilares" decoding="async"><figcaption>A tua saúde financeira</figcaption></figure>
+      <figure><img src="../images/pt-3.webp" width="540" height="1076" alt="Registo de gastos do mês no MonBudget com orçamento livre e previsão" loading="lazy" decoding="async"><figcaption>Os teus gastos do mês</figcaption></figure>
+      <figure><img src="../images/pt-4.webp" width="540" height="1076" alt="Projeção patrimonial a cinco anos no MonBudget considerando a inflação" loading="lazy" decoding="async"><figcaption>A tua trajetória a cinco anos</figcaption></figure>
+      <figure><img src="../images/pt-5.webp" width="540" height="1076" alt="Plano de ação financeiro no MonBudget ordenado por ganho mensal estimado" loading="lazy" decoding="async"><figcaption>O teu plano de ação</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-envelopes">
+    <h2 id="titulo-envelopes">Cinco envelopes por prioridade para proteger o teu mês</h2>
+    <p>Ao contrário das apps que apenas registam o que já gastaste, o MonBudget protege primeiro as tuas obrigações e segurança financeira. O gasto livre nunca é um objetivo: é o saldo seguro que resta no final.</p>
+    <ol class="enveloppes">
+      <li class="env-1">
+        <span class="env-rang">Prioridade 1</span>
+        <h3>Intocável</h3>
+        <p>Renda ou habitação, contas essenciais, despesas fixas, vida corrente mínima e prestações de dívidas.</p>
+      </li>
+      <li class="env-2">
+        <span class="env-rang">Prioridade 2</span>
+        <h3>Imprevistos</h3>
+        <p>Provisão mensal para contratempos e constituição de um fundo de emergência calibrado ao teu agregado.</p>
+      </li>
+      <li class="env-3">
+        <span class="env-rang">Prioridade 3</span>
+        <h3>A poupar</h3>
+        <p>Poupança líquida, sem risco e rapidamente disponível para reforçar a tua autonomia financeira.</p>
+      </li>
+      <li class="env-4">
+        <span class="env-rang">Prioridade 4</span>
+        <h3>A investir</h3>
+        <p>Capital de longo prazo ajustado ao teu horizonte, perfil de risco e fase financeira atual.</p>
+      </li>
+      <li class="env-5">
+        <span class="env-rang">Prioridade 5</span>
+        <h3>Livre (orçamento diário)</h3>
+        <p>O saldo que podes gastar em saídas, compras e lazer sem comprometer o final do mês.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="titulo-funcoes">
+    <h2 id="titulo-funcoes">O que o MonBudget faz por ti todos os dias</h2>
+    <div class="grille">
+      <article class="carte">
+        <h3>O que te resta hoje em tempo real</h3>
+        <p>Regista uma despesa ou escolhe um gasto habitual em segundos. O montante do dia e a previsão de fim do mês são recalculados na hora.</p>
+      </article>
+      <article class="carte">
+        <h3>Pontuação de 6 pilares e 8 limiares</h3>
+        <p>Acompanha o teu equilíbrio em liquidez, poupança, endividamento, habitação, resiliência e património, com alertas e comparação local.</p>
+      </article>
+      <article class="carte">
+        <h3>A tua cidade, moeda e agregado</h3>
+        <p>541 cidades em 198 países e territórios com escala OCDE de unidades de consumo. Dados detalhados em 51 cidades e estimativas assinaladas nas restantes.</p>
+      </article>
+      <article class="carte">
+        <h3>Projeção a 5 anos e simulador «e se...»</h3>
+        <p>Prevê a evolução do teu património líquido com inflação composta, data de saída de dívidas e cenários em direto.</p>
+      </article>
+      <article class="carte">
+        <h3>Plano de ação quantificado e PDF</h3>
+        <p>Recebe conselhos ordenados por prioridade e ganho mensal estimado, prontos para exportar num relatório em PDF.</p>
+      </article>
+      <article class="carte">
+        <h3>Privacidade total e cópia em JSON</h3>
+        <p>Sem conta, sem servidor e sem permissão de internet. Exporta e importa todos os teus dados num ficheiro JSON local.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-comparacao">
+    <h2 id="titulo-comparacao">Porquê escolher uma app de orçamento offline?</h2>
+    <p>Muitas aplicações pedem acesso à tua conta bancária, enviam os teus dados para servidores ou bloqueiam funções atrás de subscrições. O MonBudget segue o caminho oposto.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Critério</th>
+            <th scope="col">MonBudget</th>
+            <th scope="col">Apps clássicas ligadas à rede</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Acesso à conta bancária</td>
+            <td class="oui">Nunca pedido</td>
+            <td>Frequentemente exigido</td>
+          </tr>
+          <tr>
+            <td>Permissão de acesso à internet</td>
+            <td class="oui">Nenhuma (100 % offline)</td>
+            <td>Sincronização e telemetria</td>
+          </tr>
+          <tr>
+            <td>Registo com conta e e-mail</td>
+            <td class="oui">Nenhum</td>
+            <td>Registo obrigatório</td>
+          </tr>
+          <tr>
+            <td>Preço, anúncios e rastreadores</td>
+            <td class="oui">Grátis, sem anúncios nem rastreio</td>
+            <td>Freemium, subscrições ou anúncios</td>
+          </tr>
+          <tr>
+            <td>Cálculo do orçamento diário seguro</td>
+            <td class="oui">Sim, com 5 envelopes explicados</td>
+            <td>Apenas registo de gastos passados</td>
+          </tr>
+          <tr>
+            <td>Código-fonte auditável</td>
+            <td class="oui">Livre (licença GPL-3.0)</td>
+            <td>Fechado e proprietário</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="titulo-demo">
+    <h2 id="titulo-demo">Ver a demonstração em vídeo</h2>
+    <div class="bloc-video">
+      <video controls playsinline preload="none" width="1080" height="1920" poster="../video/affiche.webp" aria-label="Demonstração em vídeo do MonBudget">
+        <source src="../video/monbudget-demo.mp4" type="video/mp4">
+      </video>
+      <div>
+        <p>Da transferência do APK à visita completa pelos cinco separadores da aplicação em <strong>2 min 33 s</strong>.</p>
+        <p class="doux">Vídeo em francês e sem som · 7 MB · Perfil de exemplo inventado.</p>
+        <p>Mostra a configuração inicial, o orçamento do dia, o registo rápido de despesas, o diagnóstico em seis pilares, a projeção a cinco anos e o plano de ação.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalar" aria-labelledby="titulo-instalar">
+    <h2 id="titulo-instalar">Instalar o MonBudget no Android</h2>
+    <ol class="etapes">
+      <li>No teu telemóvel, toca em <strong>Transferir para Android</strong> e abre o ficheiro recebido (<code>MonBudget-1.1.0.apk</code>).</li>
+      <li>O Android pede-te que autorizes o navegador a instalar aplicações: aceita e volta atrás.</li>
+      <li>Toca em <strong>Instalar</strong>. O Google Play Protect pode propor analisar a aplicação: podes aceitar.</li>
+      <li>Depois da instalação, retira a autorização dada ao navegador nas definições do Android.</li>
+    </ol>
+
+    <h3>Atualizações</h3>
+    <p>A aplicação não tem internet, por isso não te pode avisar de uma nova versão. Volta a esta página de vez em quando: a nova versão instala-se por cima da antiga sem perderes os teus dados.</p>
+    <p class="doux">Recebeste uma versão de teste pela Google Play? A assinatura é diferente: é preciso desinstalá-la primeiro, o que apaga os seus dados. A versão 1.0.1 ainda não os consegue guardar, por isso anota os teus números antes de a remover.</p>
+
+    <h3>Verificar o ficheiro (SHA-256)</h3>
+    <div class="encart">
+      <p><strong>Impressão do ficheiro APK:</strong><br><code>c8d4636ce6e1e83275cf6518eafe59b2571967ff59e15f2a56d8a18b54fdade4</code></p>
+      <p><strong>Certificado de assinatura:</strong><br><code>618bc4888961d0814998660b702ecccff8f69dd33aa156b4e320f9257b8dd88e</code></p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="titulo-faq">
+    <h2 id="titulo-faq">Perguntas frequentes</h2>
+    <div class="faq">
+      <details>
+        <summary>Preciso de ligar a minha conta bancária ao MonBudget?</summary>
+        <p>Não. O MonBudget não pede acesso bancário, conta nem endereço de e-mail. A aplicação nem sequer solicita permissão para aceder à internet: os teus dados ficam exclusivamente na memória privada do teu telemóvel.</p>
+      </details>
+      <details>
+        <summary>Como calcula o MonBudget quanto posso gastar hoje?</summary>
+        <p>O motor aplica uma cascata de cinco envelopes por prioridade: primeiro Intocável (habitação, despesas fixas, vida corrente, dívidas), depois Imprevistos e fundo de emergência, seguido de A poupar, depois A investir e por fim o saldo Livre dividido pelos dias do mês.</p>
+      </details>
+      <details>
+        <summary>É seguro instalar o ficheiro APK a partir desta página?</summary>
+        <p>Sim. O APK é publicado a partir do repositório público no GitHub sob licença GPL-3.0, acompanhado das impressões SHA-256 do ficheiro e do certificado de assinatura para verificares a autenticidade.</p>
+      </details>
+      <details>
+        <summary>A aplicação funciona na minha cidade e moeda?</summary>
+        <p>O MonBudget integra 541 cidades em 198 países e territórios na respetiva moeda local. Em 51 cidades as referências são detalhadas; nas restantes são estimativas derivadas do Banco Mundial, assinaladas no ecrã.</p>
+      </details>
+      <details>
+        <summary>Como faço uma cópia de segurança se mudar de telemóvel?</summary>
+        <p>Podes exportar e importar todos os teus dados num ficheiro JSON através do seletor de ficheiros do Android, sem depender de nuvem. Também podes exportar o teu plano de ação em PDF.</p>
+      </details>
+      <details>
+        <summary>O MonBudget é realmente gratuito e sem anúncios?</summary>
+        <p>Sim. Todas as funcionalidades estão abertas gratuitamente desde o primeiro dia, sem subscrições, sem compras integradas, sem publicidade e sem rastreadores.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="liens-pied">
+      <a href="https://github.com/atac-apps/monbudget">Código-fonte (GitHub)</a>
+      <a href="privacidade.html">Política de privacidade</a>
+      <a href="mailto:ataccompany01@gmail.com">Contacto</a>
+      <a href="../" hreflang="fr" lang="fr">Français</a>
+      <a href="../en/" hreflang="en" lang="en">English</a>
+      <a href="../es/" hreflang="es" lang="es">Español</a>
+    </div>
+    <p>O MonBudget é um apoio à decisão baseado no que introduzes. Não é aconselhamento de investimento personalizado.</p>
+    <p>© 2026 ATAC · Software livre sob licença GPL-3.0</p>
+  </footer>
+</main>
+</body>
+</html>
